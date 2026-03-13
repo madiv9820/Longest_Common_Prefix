@@ -1,58 +1,39 @@
-# [📝 Problem: Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/?envType=study-plan-v2&envId=top-interview-150)
+# 📝 Longest Common Prefix:- Vertical Scanning Approach
 
-You are given an array of strings, for example: **`["flower","flow","flight"]`**
+### 📝 Purpose
+The method **finds the longest common prefix (LCP) among a list of strings**.
+- A **prefix** is the sequence of characters at the **start of a string**.
+- The **longest common prefix** is the **longest sequence shared by all strings at the beginning**.
 
-Your task is to **find the longest prefix** that is **common to all strings**.
+### ⚡ Step-by-Step Explanation
+1. ***Initialize 🏁***
+    - `longest_Common_Prefix` → `""` (empty string)
+    - `total_Strings` → number of strings in the list
+    - `first_String_Length` → length of the first string
 
-#### 🌟 What is a Prefix?
+2. **Iterate through characters of the first string 🔍**
+    - For each character index `i`, assume it is common to all strings (`matches_All = True`).
 
-A **prefix** is the beginning part of a string.
-- Example: `"fl"` is a prefix of `"flower"`
-- `"f"` is also a prefix of `"flower"`
-- `"flo"` is also a prefix, and so on
+3. **Compare with other strings 🧩**
+    - For each string in the list:
+        - If **the string is shorter** or the character does **not match**, set `matches_All = False` and **stop checking**.
 
-Basically, it’s any substring **starting from the first character**.
+4. **Update prefix ✏️**
+    - If `matches_All` is `True`, add the character to `longest_Common_Prefix`
+    - Otherwise, `break` — the common prefix ends here
 
-### 🔍 What You Need to Do
-1. Look at all the strings in the array.
-2. Start from the first character and see if it’s the same in all strings.
-3. Keep moving forward character by character as long as **all strings match**.
-4. The substring from the start until the last matching character is your **longest common prefix**.
-5. If **no characters match at the start**, return an empty string ``.
+5. **Return the result 🎉**
+    - Returns the **longest common prefix** found among all strings
 
-### 📘 Examples
-- **Example 1:**
-    ```
-    Input: ["flower","flow","flight"]
-    Output: "fl"
-    ```
-    - Step 1: Compare first character of all strings → `"f"` ✅
-    - Step 2: Compare second character → `"l"` ✅
-    - Step 3: Third character → `"o"` vs `"i"` ❌ mismatch
-    - Stop here → common prefix = `"fl"`
+### 📊 Complexity Analysis
+| **Metric**   | **Complexity**                                           | **Explanation**                                                                                             |
+| -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ⏱️ Time  | O(S)                                                 | S = total number of characters across all strings. We compare each character at most once.              |
+| 🧠 Space | O(1) (Python: O(L) if building string incrementally) | Only stores the prefix and loop indices. Python string concatenation may create new strings internally. |
 
-- **Example 2:**
-    ```
-    Input: ["dog","racecar","car"]
-    Output: ""
-    ```
-    - Step 1: Compare first character of all strings → `"d"` vs `"r"` ❌ mismatch
-    - No common prefix → return `""`
-
-### ⚠️ Constraints
-- **`1 ≤ number of strings ≤ 200`**
-- **`0 ≤ length of each string ≤ 200`**
-- Strings contain only lowercase English letters
-- Strings may be empty
-
-### 🧠 Key Idea
-- Compare strings **character by character** from the start.
-- Stop when a mismatch occurs or when any string ends.
-- Return what matched so far.
-
-### ✅ Important Notes
-- If the array has only one string, that string itself is the prefix.
-- If any string is empty, the **common prefix is empty**.
-- Works well even if strings have **different lengths**.
+### ✅ Key Notes
+- Works for **any number of strings ≥ 1**
+- Stops at **first mismatch** → very efficient 🔥
+- Handles **different lengths**, **special characters**, and **numbers** 🆗
 
 ---
