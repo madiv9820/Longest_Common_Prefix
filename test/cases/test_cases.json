@@ -1,0 +1,92 @@
+[
+    {
+        "title": "📚 Prefix Across All Strings",
+        "description": "All strings share a long common prefix.",
+        "input": ["programming", "programmer", "programmatic", "program"],
+        "expectedOutput": "program"
+    },
+    {
+        "title": "✂️ Common Prefix Stops Early",
+        "description": "Strings share only the first few characters before diverging.",
+        "input": ["stack", "star", "start", "stare"],
+        "expectedOutput": "sta"
+    },
+    {
+        "title": "📏 First String Shortest",
+        "description": "The first string is the shortest and acts as the common prefix.",
+        "input": ["hi", "hill", "hillside", "hint"],
+        "expectedOutput": "hi"
+    },
+    {
+        "title": "🚫 Last String Breaks Prefix",
+        "description": "Most strings share a prefix but the last one breaks it immediately.",
+        "input": ["compute", "comparison", "company", "dog"],
+        "expectedOutput": ""
+    },
+    {
+        "title": "🔢 Numbers In Strings",
+        "description": "Strings contain numbers but still share a prefix.",
+        "input": ["user123", "user124", "user125"],
+        "expectedOutput": "user12"
+    },
+    {
+        "title": "✨ Special Characters",
+        "description": "Strings contain special characters but share a prefix.",
+        "input": ["@home", "@host", "@hope"],
+        "expectedOutput": "@ho"
+    },
+    {
+        "title": "⬜ Whitespace Prefix",
+        "description": "Strings start with whitespace characters.",
+        "input": ["  space", "  spare", "  spark"],
+        "expectedOutput": "  spa"
+    },
+    {
+        "title": "🔍 Long Prefix But One Mismatch",
+        "description": "Strings match for a long prefix but differ near the end.",
+        "input": ["abcdefgh", "abcdefgi", "abcdefgz"],
+        "expectedOutput": "abcdefg"
+    },
+    {
+        "title": "⚔️ Two Strings No Prefix",
+        "description": "Only two strings exist and they share no prefix.",
+        "input": ["abc", "xyz"],
+        "expectedOutput": ""
+    },
+    {
+        "title": "🔁 Prefix With Repeated Characters",
+        "description": "Strings share repeating characters as prefix.",
+        "input": ["aaaaab", "aaaaac", "aaaaad"],
+        "expectedOutput": "aaaaa"
+    },
+    {
+        "title": "🐘 One String Completely Different",
+        "description": "Most strings share a prefix but one unrelated string breaks it.",
+        "input": ["prefix", "preform", "prevent", "zebra"],
+        "expectedOutput": ""
+    },
+    {
+        "title": "➖ Prefix With Hyphen",
+        "description": "Strings include hyphen-separated words.",
+        "input": ["data-engineer", "data-engine", "data-entry"],
+        "expectedOutput": "data-en"
+    },
+    {
+        "title": "🔤 Very Short Strings",
+        "description": "Very short strings sharing only a single character prefix.",
+        "input": ["a", "ab", "ac", "ad"],
+        "expectedOutput": "a"
+    },
+    {
+        "title": "💥 Prefix Ends Before Special Character",
+        "description": "Special characters cause the prefix comparison to stop.",
+        "input": ["code#", "code$", "code@"],
+        "expectedOutput": "code"
+    },
+    {
+        "title": "🏃 Different Length But Same Start",
+        "description": "Strings of different lengths share the same starting characters.",
+        "input": ["run", "runner", "running", "runs"],
+        "expectedOutput": "run"
+    }
+]
