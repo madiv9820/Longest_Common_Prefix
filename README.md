@@ -1,58 +1,72 @@
-# [📝 Problem: Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/?envType=study-plan-v2&envId=top-interview-150)
+# 📝 Longest Common Prefix: Horizontal Scanning Approach
 
-You are given an array of strings, for example: **`["flower","flow","flight"]`**
+### Overview
 
-Your task is to **find the longest prefix** that is **common to all strings**.
+The **Longest Common Prefix (LCP)** problem is to find the **longest string prefix** shared among a collection of strings. This approach is **iterative** and **greedy**, shrinking the prefix step by step until it matches all strings.
 
-#### 🌟 What is a Prefix?
+#### Key Idea:
+- Start with the **first string** as the candidate prefix 🌟
+- Compare this prefix with each string in the collection 🔁
+- If a string **does not start** with the current prefix, shrink the prefix by removing its **last character** ✂️
+- Repeat until:
+    1. All strings start with the current prefix ✅
+    2. Or the prefix becomes empty ❌
 
-A **prefix** is the beginning part of a string.
-- Example: `"fl"` is a prefix of `"flower"`
-- `"f"` is also a prefix of `"flower"`
-- `"flo"` is also a prefix, and so on
+### Detailed Steps
+1. **Initialization ✏️**
+    - If the input list/array/vector is empty, return an empty string immediately
+    - Otherwise, use the **first string** as the initial prefix
 
-Basically, it’s any substring **starting from the first character**.
+2. **Iterate Through Remaining Strings 🔁**
+    - For each string in the collection:
+        - Check if the string starts with the current prefix
+        - If not, remove the last character of the prefix and repeat
 
-### 🔍 What You Need to Do
-1. Look at all the strings in the array.
-2. Start from the first character and see if it’s the same in all strings.
-3. Keep moving forward character by character as long as **all strings match**.
-4. The substring from the start until the last matching character is your **longest common prefix**.
-5. If **no characters match at the start**, return an empty string ``.
+3. **Early Exit 🛑**
+    - If the prefix becomes empty at any point, stop immediately and return `""`
+    - This ensures we do not perform unnecessary comparisons
 
-### 📘 Examples
-- **Example 1:**
-    ```
-    Input: ["flower","flow","flight"]
-    Output: "fl"
-    ```
-    - Step 1: Compare first character of all strings → `"f"` ✅
-    - Step 2: Compare second character → `"l"` ✅
-    - Step 3: Third character → `"o"` vs `"i"` ❌ mismatch
-    - Stop here → common prefix = `"fl"`
+4. **Return the Prefix 🎉**
+    - After all strings are processed, the remaining prefix is the Longest Common Prefix
 
-- **Example 2:**
-    ```
-    Input: ["dog","racecar","car"]
-    Output: ""
-    ```
-    - Step 1: Compare first character of all strings → `"d"` vs `"r"` ❌ mismatch
-    - No common prefix → return `""`
+### Time Complexity ⏱️
+- **Worst-case: `O(S)`**
+    - **`S`** = total number of characters across all strings
+    - Each character in the prefix may be compared multiple times while shrinking
 
-### ⚠️ Constraints
-- **`1 ≤ number of strings ≤ 200`**
-- **`0 ≤ length of each string ≤ 200`**
-- Strings contain only lowercase English letters
-- Strings may be empty
+- **Best-case: `O(N * M)`**
+    - **`N`** = number of strings
+    - **`M`** = length of the first string
+    - Occurs when all strings share a long prefix or the prefix fails early
 
-### 🧠 Key Idea
-- Compare strings **character by character** from the start.
-- Stop when a mismatch occurs or when any string ends.
-- Return what matched so far.
+- **Explanation:**
+    - Every mismatch can potentially remove one character from the prefix
+    - Total comparisons are proportional to the sum of characters in all strings
 
-### ✅ Important Notes
-- If the array has only one string, that string itself is the prefix.
-- If any string is empty, the **common prefix is empty**.
-- Works well even if strings have **different lengths**.
+### Space Complexity 🧠
+- **`O(1)` extra space** (Python, C++, C)
+    - Only a few variables (prefix, indices) are used
+    - No additional arrays or dynamic structures required
+
+- Note:
+    - In C, if you want the returned prefix to be **independent of the original strings**, you may need to dynamically allocate memory (e.g., `malloc` or `calloc`)
+
+### Advantages ✅
+- Easy to implement and understand
+- Works well with strings of **different lengths**
+- Supports early exit if no common prefix exists
+- Minimal memory usage
+
+### Disadvantages ⚠️
+- May perform **multiple character comparisons** in the worst case (e.g., when all strings share long prefixes)
+- In C, care must be taken to manage memory correctly
+
+### Multi-Language Notes 🐍⚙️
+
+| **Language** | **Implementation Notes**                                                                                     |
+| -------- | -------------------------------------------------------------------------------------------------------- |
+| Python   | Strings are immutable → slicing is safe; no manual memory management required                            |
+| C++      | Use `std::string` and `substr()`; simple and safe for dynamic strings                                    |
+| C        | Strings are `char*`; may need `malloc` or `calloc` for independent prefix; careful with null terminators |
 
 ---
